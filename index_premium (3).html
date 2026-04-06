@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FbYtSell — Digital Products</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --green: #00C48A; --green-dark: #009E70; --green-light: #E6F9F3; --green-glow: rgba(0,196,138,0.12);
+  --gold: #C9A84C; --gold-light: #FDF6E3;
+  --bg: #F8F6F1; --bg2: #FFFFFF; --bg3: #F0EDE6;
+  --card: #FFFFFF; --card2: #F8F6F1;
+  --border: rgba(0,0,0,0.07); --border2: rgba(0,0,0,0.12);
+  --text: #1A1612; --muted: #8A8070; --muted2: #5A5040;
+  --radius: 16px; --wa: #25D366; --tg: #229ED9;
+  --shadow: 0 4px 24px rgba(0,0,0,0.08);
+  --shadow-lg: 0 12px 48px rgba(0,0,0,0.12);
+}
+body.dark-mode {
+  --bg: #0D0D12; --bg2: #13131C; --bg3: #1A1A24;
+  --card: #16161F; --card2: #1C1C28;
+  --border: rgba(255,255,255,0.07); --border2: rgba(255,255,255,0.12);
+  --text: #F0EDE6; --muted: #6B7080; --muted2: #9099B0;
+  --green: #00E5A0; --green-dark: #00B87E; --green-light: rgba(0,229,160,0.08); --green-glow: rgba(0,229,160,0.12);
+  --gold: #E8C060; --gold-light: rgba(232,192,96,0.08);
+  --shadow: 0 4px 24px rgba(0,0,0,0.3);
+  --shadow-lg: 0 12px 48px rgba(0,0,0,0.4);
+}
+body.dark-mode .header{background:rgba(13,13,18,0.97);}
+body.dark-mode .hero{background:linear-gradient(160deg,#111118 0%,#0D0D12 100%);}
+body.dark-mode .hero::before{background:radial-gradient(ellipse,rgba(0,229,160,0.06) 0%,transparent 70%);}
+body.dark-mode .filter-bar{background:#13131C;border-bottom:1px solid rgba(255,255,255,0.07);}
+body.dark-mode .filter-btn{background:#1A1A24;color:#9099B0;border-color:rgba(255,255,255,0.1);}
+body.dark-mode .filter-btn.active{background:var(--green);color:#0D0D12;}
+body.dark-mode .search-bar-wrap{background:#13131C;border-bottom:1px solid rgba(255,255,255,0.07);}
+body.dark-mode .search-input{background:#1A1A24;border-color:rgba(255,255,255,0.1);color:#F0EDE6;}
+body.dark-mode .product-card{background:#16161F;border-color:rgba(255,255,255,0.07);box-shadow:none;}
+body.dark-mode .product-card:hover{border-color:rgba(0,229,160,0.25);box-shadow:0 16px 48px rgba(0,0,0,0.4);}
+body.dark-mode .card-img{background:#1A1A24;}
+body.dark-mode .filter-panel{background:#16161F;border-color:rgba(255,255,255,0.1);}
+body.dark-mode .btn-filter-toggle{background:#1A1A24;border-color:rgba(255,255,255,0.1);}
+body.dark-mode .results-bar{background:#0D0D12;color:#6B7080;}
+body.dark-mode .footer{background:#13131C;border-top:1px solid rgba(255,255,255,0.07);}
+body.dark-mode .admin-panel{background:#13131C;}
+body.dark-mode .admin-header{background:#13131C;}
+body.dark-mode .admin-tabs{background:#13131C;}
+body.dark-mode .fg input,body.dark-mode .fg select,body.dark-mode .fg textarea{background:#1A1A24;color:#F0EDE6;border-color:rgba(255,255,255,0.1);}
+body.dark-mode .upload-area{background:#1A1A24;border-color:rgba(255,255,255,0.12);}
+body.dark-mode .stat-mini{background:#1A1A24;}
+body.dark-mode .prod-mini{background:#1A1A24;}
+body.dark-mode .cat-item{background:#1A1A24;}
+body.dark-mode .btn-e{background:#1A1A24;color:#9099B0;}
+body.dark-mode .toast{background:#16161F;color:#F0EDE6;}
+body.dark-mode .btn-theme{background:#1A1A24;}
+body.dark-mode .price{background:linear-gradient(90deg,var(--green) 25%,#fff 50%,var(--green) 75%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+body.dark-mode .hero-tagline{color:#9099B0;}
+body.dark-mode .stat-card{background:#16161F;border-color:rgba(255,255,255,0.07);}
+body.dark-mode .logo-text{color:#F0EDE6;}
+body.dark-mode .logo-accent{color:var(--green);}
+body.dark-mode .section-divider{border-color:rgba(255,255,255,0.07);}
+body.dark-mode .card-link-btn{background:rgba(0,229,160,0.08);border-color:rgba(0,229,160,0.2);color:var(--green);}
+body.dark-mode #pw-input{background:#1A1A24!important;color:#F0EDE6!important;border-color:rgba(255,255,255,0.12)!important;}
+body.dark-mode .img-tab-btn{background:#1A1A24;border-color:rgba(255,255,255,0.1);color:#9099B0;}
+body.dark-mode .url-input-wrap input{background:#1A1A24;border-color:rgba(255,255,255,0.1);color:#F0EDE6;}
+body.dark-mode .prod-link-wrap input{background:#1A1A24;border-color:rgba(255,255,255,0.1);color:#F0EDE6;}
+body.dark-mode .atab{color:#6B7080;}
+body.dark-mode .fg label{color:#9099B0;}
+body.dark-mode .btn-d{background:rgba(255,80,80,0.1);border-color:rgba(255,80,80,0.3);color:#FF6B6B;}
+
+/* THEME TOGGLE */
+.btn-theme{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--border2);background:var(--bg3);color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.25s;flex-shrink:0;position:relative;overflow:hidden;}
+.btn-theme:hover{border-color:var(--green);background:var(--green-light);}
+.btn-theme svg{position:absolute;transition:opacity 0.2s,transform 0.3s;}
+.btn-theme .icon-sun{opacity:1;transform:rotate(0deg) scale(1);}
+.btn-theme .icon-moon{opacity:0;transform:rotate(90deg) scale(0.5);}
+body.dark-mode .btn-theme .icon-sun{opacity:0;transform:rotate(-90deg) scale(0.5);}
+body.dark-mode .btn-theme .icon-moon{opacity:1;transform:rotate(0deg) scale(1);}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans','Hind Siliguri',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;transition:background 0.3s,color 0.3s;}
+::-webkit-scrollbar{width:5px;}::-webkit-scrollbar-track{background:var(--bg);}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px;}
+
+/* HEADER */
+.header{background:rgba(248,246,241,0.97);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 1.2rem;display:flex;align-items:center;justify-content:space-between;height:60px;position:sticky;top:0;z-index:100;box-shadow:0 1px 12px rgba(0,0,0,0.06);}
+.logo{display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none;text-decoration:none;}
+.logo-mark{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--green),var(--green-dark));display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.logo-mark svg{width:18px;height:18px;fill:white;}
+.logo-text{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:var(--text);letter-spacing:-0.3px;}
+.logo-accent{color:var(--green);}
+.header-right{display:flex;align-items:center;gap:8px;}
+.btn-contact{display:flex;align-items:center;gap:5px;padding:7px 14px;border-radius:30px;font-size:12px;font-weight:600;text-decoration:none;border:none;cursor:pointer;transition:all 0.15s;white-space:nowrap;letter-spacing:0.2px;}
+.btn-contact:hover{opacity:0.88;transform:translateY(-1px);}
+.btn-wa{background:var(--wa);color:#fff;box-shadow:0 3px 12px rgba(37,211,102,0.3);}
+.btn-tg{background:var(--tg);color:#fff;box-shadow:0 3px 12px rgba(34,158,217,0.3);}
+
+/* HERO */
+.hero{background:linear-gradient(160deg,#EFF7F3 0%,#F8F6F1 60%,#FDF6E3 100%);border-bottom:1px solid var(--border);padding:3rem 1.2rem 2.5rem;text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:600px;height:320px;background:radial-gradient(ellipse,rgba(0,196,138,0.1) 0%,transparent 70%);pointer-events:none;}
+.hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--green),transparent);}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--green);background:var(--green-light);border:1px solid rgba(0,196,138,0.2);padding:5px 14px;border-radius:30px;margin-bottom:1.2rem;}
+.hero h1{font-family:'Playfair Display',serif;font-size:32px;font-weight:700;margin-bottom:12px;line-height:1.2;letter-spacing:-0.5px;color:var(--text);}
+.hero h1 em{color:var(--green);font-style:normal;}
+.hero-tagline{font-size:14px;color:var(--muted2);max-width:440px;margin:0 auto 1.8rem;line-height:1.8;font-family:'Hind Siliguri',sans-serif;}
+.hero-stats{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.stat-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:10px 20px;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:var(--shadow);}
+.stat-num{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--green);}
+.stat-label{font-size:10px;color:var(--muted);font-weight:500;letter-spacing:0.5px;text-transform:uppercase;}
+.hero-particles{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+.particle{position:absolute;border-radius:50%;background:var(--green);opacity:0;animation:float-up linear infinite;}
+@keyframes float-up{0%{opacity:0;transform:translateY(0) scale(0);}10%{opacity:0.25;}90%{opacity:0.08;}100%{opacity:0;transform:translateY(-100px) scale(1);}}
+
+/* FILTER BAR */
+.filter-bar{display:flex;gap:7px;padding:0.85rem 1.2rem;background:var(--bg2);border-bottom:1px solid var(--border);overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;flex-wrap:nowrap;transition:padding 0.25s;box-shadow:0 2px 8px rgba(0,0,0,0.04);}
+.filter-bar::-webkit-scrollbar{display:none;}
+.filter-btn{padding:7px 18px;border-radius:30px;font-size:12px;font-weight:500;border:1.5px solid var(--border2);background:var(--bg3);color:var(--muted2);cursor:pointer;transition:all 0.15s;font-family:'Hind Siliguri',sans-serif;white-space:nowrap;flex-shrink:0;letter-spacing:0.2px;}
+.filter-btn.active{background:var(--green);color:#fff;border-color:var(--green);font-weight:600;box-shadow:0 3px 12px rgba(0,196,138,0.3);}
+.filter-btn:hover:not(.active){border-color:var(--green);color:var(--green);background:var(--green-light);}
+
+/* SEARCH */
+.search-bar-wrap{background:var(--bg2);border-bottom:1px solid var(--border);padding:0.7rem 1.2rem;display:flex;gap:8px;align-items:center;position:sticky;top:60px;z-index:90;}
+.search-box{position:relative;flex:1;}
+.search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none;}
+.search-input{width:100%;padding:10px 12px 10px 36px;border-radius:10px;border:1.5px solid var(--border2);background:var(--bg3);color:var(--text);font-size:14px;font-family:'Hind Siliguri',sans-serif;outline:none;transition:all 0.15s;}
+.search-input:focus{border-color:var(--green);background:var(--bg2);box-shadow:0 0 0 3px var(--green-glow);}
+.search-input::placeholder{color:var(--muted);}
+.search-clear{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--muted);cursor:pointer;font-size:16px;display:none;padding:2px;}
+.btn-filter-toggle{display:flex;align-items:center;gap:5px;padding:10px 14px;border-radius:10px;border:1.5px solid var(--border2);background:var(--bg3);color:var(--muted2);cursor:pointer;font-size:12px;font-weight:500;white-space:nowrap;transition:all 0.15s;font-family:'Hind Siliguri',sans-serif;flex-shrink:0;}
+.btn-filter-toggle.active{border-color:var(--green);color:var(--green);background:var(--green-light);}
+
+/* FILTER PANEL */
+.filter-panel{background:var(--card);border:1.5px solid var(--border2);border-radius:16px;margin:0.75rem 1.2rem 0;padding:1.2rem;display:none;overflow:hidden;box-shadow:var(--shadow);}
+.filter-panel.open{display:block;}
+.filter-panel-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.filter-group{display:flex;flex-direction:column;gap:6px;}
+.filter-group label{font-size:10px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:1px;}
+.range-wrap{display:flex;flex-direction:column;gap:4px;}
+.range-val{font-size:13px;color:var(--green);font-weight:700;font-family:'Playfair Display',serif;}
+.range-minmax{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:2px;}
+input[type=range]{-webkit-appearance:none;width:100%;height:4px;border-radius:2px;background:var(--border2);outline:none;cursor:pointer;}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--green);cursor:pointer;box-shadow:0 0 8px rgba(0,196,138,0.4);}
+.sort-btns{display:flex;gap:5px;flex-wrap:wrap;}
+.btn-filter{padding:5px 10px;border-radius:20px;border:1px solid var(--border2);background:var(--bg3);color:var(--muted2);font-size:11px;cursor:pointer;font-family:'Hind Siliguri',sans-serif;transition:all 0.15s;white-space:nowrap;}
+.btn-filter.active{background:var(--green-light);border-color:var(--green);color:var(--green);font-weight:600;}
+.filter-actions{display:flex;gap:8px;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border);}
+.btn-apply{flex:1;padding:10px;border-radius:10px;background:var(--green);color:#fff;border:none;font-size:13px;font-weight:700;cursor:pointer;font-family:'Hind Siliguri',sans-serif;box-shadow:0 4px 12px rgba(0,196,138,0.3);}
+.btn-reset{padding:10px 16px;border-radius:10px;border:1.5px solid var(--border2);background:transparent;color:var(--muted2);font-size:13px;cursor:pointer;font-family:'Hind Siliguri',sans-serif;}
+
+/* RESULTS BAR */
+.results-bar{padding:0.6rem 1.2rem;font-size:12px;color:var(--muted);background:var(--bg);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);}
+.results-count{color:var(--green);font-weight:700;}
+
+/* GRID */
+.grid-section{padding:1rem 1.2rem 2rem;max-width:1200px;margin:0 auto;}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
+
+/* PRODUCT CARD */
+.product-card{background:var(--card);border:1.5px solid var(--border);border-radius:18px;overflow:hidden;opacity:0;transform:translateY(16px);transition:opacity 0.4s ease,transform 0.4s ease,border-color 0.25s,box-shadow 0.25s;box-shadow:var(--shadow);position:relative;}
+.product-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:linear-gradient(180deg,var(--green),var(--green-dark));opacity:0;transition:opacity 0.25s;z-index:1;}
+.product-card.visible{opacity:1;transform:translateY(0);}
+.product-card:hover{transform:translateY(-5px);border-color:rgba(0,196,138,0.3);box-shadow:0 20px 60px rgba(0,0,0,0.1),0 0 0 1px rgba(0,196,138,0.1);}
+.product-card:hover::before{opacity:1;}
+.card-img{width:100%;height:130px;background:linear-gradient(135deg,var(--bg3),var(--green-light));display:flex;align-items:center;justify-content:center;font-size:44px;overflow:hidden;position:relative;}
+.card-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;}
+.product-card:hover .card-img img{transform:scale(1.06);}
+.card-img-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,0.5) 100%);}
+.card-badge-overlay{position:absolute;top:8px;left:8px;}
+.card-body{padding:0.9rem;}
+.card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;flex-wrap:wrap;gap:4px;}
+.badge{font-size:9px;padding:3px 8px;border-radius:20px;font-weight:600;letter-spacing:0.3px;}
+.badge-info{background:var(--green-light);color:var(--green);border:1px solid rgba(0,196,138,0.25);font-size:9px;padding:3px 8px;border-radius:20px;font-weight:600;}
+.card-title{font-size:13px;font-weight:600;margin-bottom:5px;line-height:1.35;color:var(--text);}
+.card-desc{font-size:11px;color:var(--muted2);line-height:1.55;margin-bottom:7px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-family:'Hind Siliguri',sans-serif;}
+.card-meta{font-size:11px;color:var(--muted);margin-bottom:7px;display:flex;align-items:center;gap:4px;}
+.analytics-row{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px;}
+.analytics-thumb{width:50px;height:34px;border-radius:6px;overflow:hidden;border:1px solid var(--border2);cursor:pointer;}
+.analytics-thumb img{width:100%;height:100%;object-fit:cover;}
+.card-link-btn{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:20px;font-size:10px;font-weight:600;border:1px solid rgba(0,196,138,0.25);background:var(--green-light);color:var(--green);text-decoration:none;margin-bottom:7px;transition:all 0.15s;cursor:pointer;}
+.card-link-btn:hover{background:rgba(0,196,138,0.18);border-color:var(--green);}
+
+@keyframes shimmer{0%{background-position:-200% center;}100%{background-position:200% center;}}
+.price{font-size:17px;font-weight:700;margin-bottom:10px;font-family:'Playfair Display',serif;background:linear-gradient(90deg,var(--green) 20%,var(--green-dark) 50%,var(--green) 80%);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 3s linear infinite;display:flex;align-items:center;gap:4px;}
+.price-currency{font-size:12px;font-weight:600;opacity:0.8;}
+
+.btn-row{display:flex;gap:6px;}
+.btn-buy{flex:1;padding:9px 4px;border-radius:10px;border:none;font-size:10px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;text-decoration:none;font-family:'DM Sans',sans-serif;transition:all 0.2s;letter-spacing:0.3px;position:relative;overflow:hidden;}
+.btn-buy::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,0.15);opacity:0;transition:opacity 0.2s;}
+.btn-buy:hover::after{opacity:1;}
+.btn-buy:active{transform:scale(0.97);}
+.btn-buy:hover{transform:translateY(-2px);}
+.btn-buy-wa{background:linear-gradient(135deg,#25D366,#1aad4a);color:#fff;box-shadow:0 4px 12px rgba(37,211,102,0.3);}
+.btn-buy-tg{background:linear-gradient(135deg,#229ED9,#1a7db5);color:#fff;box-shadow:0 4px 12px rgba(34,158,217,0.3);}
+
+/* NO RESULTS */
+.no-results{text-align:center;padding:3.5rem 2rem;color:var(--muted);grid-column:1/-1;}
+.no-results-icon{font-size:52px;margin-bottom:1rem;opacity:0.35;}
+.no-results p{font-size:15px;font-weight:500;margin-bottom:8px;}
+
+/* TRUST STRIP */
+.trust-strip{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 1.2rem;background:linear-gradient(90deg,var(--green-light),#FDF6E3,var(--green-light));border-bottom:1px solid var(--border);flex-wrap:wrap;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.trust-item{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:var(--muted2);white-space:nowrap;font-family:'DM Sans',sans-serif;letter-spacing:0.3px;}
+.trust-icon{font-size:13px;}
+.trust-sep{color:var(--border2);font-size:14px;}
+body.dark-mode .trust-strip{background:linear-gradient(90deg,rgba(0,229,160,0.04),rgba(232,192,96,0.04),rgba(0,229,160,0.04));}
+
+/* HERO DECO */
+.hero-deco-circle-1{position:absolute;left:-30px;top:20px;width:130px;height:130px;border-radius:50%;border:1.5px dashed rgba(0,196,138,0.15);pointer-events:none;animation:spin-slow 20s linear infinite;}
+.hero-deco-circle-2{position:absolute;right:-40px;bottom:10px;width:180px;height:180px;border-radius:50%;border:1.5px dashed rgba(201,168,76,0.1);pointer-events:none;animation:spin-slow 30s linear infinite reverse;}
+@keyframes spin-slow{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+
+/* FOOTER */
+.footer{text-align:center;padding:2.5rem 1.2rem;font-size:12px;color:var(--muted);border-top:1px solid var(--border);margin-top:1rem;background:var(--bg2);position:relative;overflow:hidden;}
+.footer::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:200px;height:1px;background:linear-gradient(90deg,transparent,var(--green),transparent);}
+.footer-logo{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--text);margin-bottom:6px;}
+.footer-logo em{color:var(--green);font-style:normal;}
+.footer-divider{width:40px;height:2px;background:linear-gradient(90deg,var(--green),var(--green-dark));border-radius:1px;margin:10px auto;}
+.footer-sub{font-size:11px;color:var(--muted);margin-top:4px;font-family:'Hind Siliguri',sans-serif;}
+.footer-badges{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap;}
+.footer-badge{font-size:10px;padding:4px 10px;border-radius:20px;border:1px solid var(--border2);background:var(--bg3);color:var(--muted);font-weight:500;}
+
+/* IMAGE MODAL */
+.img-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:9999;align-items:center;justify-content:center;backdrop-filter:blur(10px);}
+.img-modal.open{display:flex;}
+.img-modal img{max-width:92vw;max-height:85vh;border-radius:12px;box-shadow:0 24px 80px rgba(0,0,0,0.5);}
+.img-modal-close{position:absolute;top:16px;right:18px;color:#fff;font-size:16px;cursor:pointer;background:rgba(255,255,255,0.12);border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,0.2);backdrop-filter:blur(4px);}
+
+/* ADMIN */
+.admin-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:500;backdrop-filter:blur(4px);}
+.admin-overlay.open{display:block;}
+.admin-panel{display:none;position:fixed;top:0;right:0;width:min(490px,100vw);height:100vh;background:var(--bg2);z-index:600;overflow-y:auto;box-shadow:-12px 0 60px rgba(0,0,0,0.15);flex-direction:column;border-left:1.5px solid var(--border);}
+.admin-panel.open{display:flex;}
+.admin-header{padding:1rem 1.2rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--bg2);z-index:10;}
+.admin-title{font-size:14px;font-weight:700;font-family:'Playfair Display',serif;}
+.admin-close{width:32px;height:32px;border-radius:50%;background:var(--bg3);border:1px solid var(--border2);cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;color:var(--muted2);}
+.admin-tabs{display:flex;border-bottom:1px solid var(--border);background:var(--bg2);position:sticky;top:57px;z-index:10;}
+.atab{flex:1;padding:10px 6px;text-align:center;font-size:12px;font-weight:500;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;font-family:'Hind Siliguri',sans-serif;transition:color 0.15s;}
+.atab.active{color:var(--green);border-bottom-color:var(--green);}
+.admin-body{padding:1.2rem;flex:1;}
+.fg{display:flex;flex-direction:column;gap:5px;margin-bottom:10px;}
+.fg label{font-size:11px;color:var(--muted2);font-weight:500;letter-spacing:0.3px;}
+.fg input,.fg select,.fg textarea{padding:10px 12px;border-radius:10px;border:1.5px solid var(--border2);background:var(--bg3);color:var(--text);font-size:14px;font-family:'Hind Siliguri',sans-serif;outline:none;transition:all 0.15s;width:100%;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px var(--green-glow);}
+.fg select option{background:var(--bg3);}
+.fg textarea{resize:vertical;min-height:75px;line-height:1.6;}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.img-tabs{display:flex;gap:5px;margin-bottom:8px;}
+.img-tab-btn{padding:5px 12px;border-radius:20px;border:1px solid var(--border2);background:var(--bg3);color:var(--muted2);font-size:11px;cursor:pointer;font-family:'Hind Siliguri',sans-serif;transition:all 0.15s;}
+.img-tab-btn.active{background:var(--green-light);border-color:var(--green);color:var(--green);font-weight:600;}
+.upload-area{border:1.5px dashed var(--border2);border-radius:12px;padding:1rem;text-align:center;cursor:pointer;background:var(--bg3);position:relative;transition:all 0.15s;}
+.upload-area:hover{border-color:var(--green);background:var(--green-light);}
+.upload-area input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+.upload-area .ui{font-size:22px;margin-bottom:4px;}
+.upload-area p{font-size:11px;color:var(--muted);}
+.upload-area p span{color:var(--green);font-weight:600;}
+.url-input-wrap{display:none;}
+.url-input-wrap input{width:100%;padding:10px 12px;border-radius:10px;border:1.5px solid var(--border2);background:var(--bg3);color:var(--text);font-size:13px;font-family:'Hind Siliguri',sans-serif;outline:none;transition:all 0.15s;}
+.url-input-wrap input:focus{border-color:var(--green);box-shadow:0 0 0 3px var(--green-glow);}
+.url-input-wrap input::placeholder{color:var(--muted);}
+.url-preview-btn{margin-top:5px;padding:6px 12px;border-radius:8px;border:1px solid var(--border2);background:var(--bg3);color:var(--green);font-size:11px;cursor:pointer;font-family:'Hind Siliguri',sans-serif;}
+.prod-link-wrap{margin-bottom:10px;}
+.prod-link-wrap label{font-size:11px;color:var(--muted2);font-weight:500;display:block;margin-bottom:5px;}
+.prod-link-wrap input{width:100%;padding:10px 12px;border-radius:10px;border:1.5px solid var(--border2);background:var(--bg3);color:var(--text);font-size:13px;font-family:'Hind Siliguri',sans-serif;outline:none;transition:all 0.15s;}
+.prod-link-wrap input:focus{border-color:var(--green);box-shadow:0 0 0 3px var(--green-glow);}
+.prod-link-wrap input::placeholder{color:var(--muted);}
+.prod-link-hint{font-size:10px;color:var(--muted);margin-top:3px;}
+.thumb-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;}
+.thumb{width:58px;height:44px;border-radius:8px;object-fit:cover;border:1px solid var(--border2);}
+.btn-full{width:100%;padding:12px;border-radius:12px;background:linear-gradient(135deg,var(--green),var(--green-dark));color:#fff;border:none;font-size:14px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;margin-top:4px;transition:all 0.15s;box-shadow:0 4px 16px rgba(0,196,138,0.3);letter-spacing:0.3px;}
+.btn-full:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(0,196,138,0.4);}
+.divider{height:1px;background:var(--border);margin:14px 0;}
+.section-label{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:10px;}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px;}
+.stat-mini{background:var(--bg3);border:1.5px solid var(--border);border-radius:12px;padding:10px;text-align:center;}
+.stat-mini-num{font-size:20px;font-weight:700;color:var(--green);font-family:'Playfair Display',serif;}
+.stat-mini-label{font-size:10px;color:var(--muted);margin-top:2px;font-weight:500;}
+.prod-mini{background:var(--bg3);border-radius:12px;border:1.5px solid var(--border);padding:10px;margin-bottom:8px;display:flex;align-items:center;gap:10px;transition:all 0.15s;}
+.prod-mini:hover{border-color:var(--border2);}
+.prod-mini-icon{font-size:20px;width:38px;height:38px;border-radius:10px;background:var(--bg2);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;border:1px solid var(--border);}
+.prod-mini-icon img{width:100%;height:100%;object-fit:cover;border-radius:10px;}
+.prod-mini-info{flex:1;min-width:0;}
+.prod-mini-name{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.prod-mini-sub{font-size:11px;color:var(--muted);margin-top:1px;}
+.prod-mini-price{font-size:12px;color:var(--green);font-weight:700;font-family:'Playfair Display',serif;}
+.prod-mini-actions{display:flex;gap:5px;flex-shrink:0;}
+.btn-e{padding:5px 10px;border-radius:8px;font-size:11px;border:1px solid var(--border2);background:var(--bg2);color:var(--muted2);cursor:pointer;font-family:'Hind Siliguri',sans-serif;transition:all 0.15s;}
+.btn-e:hover{border-color:var(--green);color:var(--green);}
+.btn-d{padding:5px 10px;border-radius:8px;font-size:11px;border:1px solid rgba(200,50,50,0.2);background:rgba(200,50,50,0.06);color:#C0392B;cursor:pointer;font-family:'Hind Siliguri',sans-serif;}
+.cat-item{background:var(--bg3);border:1.5px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:8px;display:flex;align-items:center;gap:10px;}
+.cat-emoji{font-size:20px;width:36px;text-align:center;flex-shrink:0;}
+.cat-info{flex:1;}
+.cat-name{font-size:13px;font-weight:600;}
+.cat-color{font-size:10px;color:var(--muted);margin-top:2px;}
+.cat-actions{display:flex;gap:5px;}
+.color-preview{width:12px;height:12px;border-radius:50%;display:inline-block;vertical-align:middle;margin-right:3px;}
+.preview-chip{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:30px;font-size:11px;font-weight:500;margin-top:7px;margin-right:5px;}
+.chip-wa{background:rgba(37,211,102,0.1);color:#1A8A40;border:1px solid rgba(37,211,102,0.2);}
+.chip-tg2{background:rgba(34,158,217,0.1);color:#1470A0;border:1px solid rgba(34,158,217,0.2);}
+.pw-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem 1.5rem;height:100%;flex:1;}
+.pw-screen h2{font-size:18px;font-weight:700;margin-bottom:6px;font-family:'Playfair Display',serif;}
+.pw-screen p{font-size:13px;color:var(--muted2);margin-bottom:1.5rem;font-family:'Hind Siliguri',sans-serif;}
+@keyframes toast-in{from{opacity:0;transform:translateX(-50%) translateY(12px);}to{opacity:1;transform:translateX(-50%) translateY(0);}}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);border:none;padding:10px 22px;border-radius:30px;font-size:13px;display:none;z-index:99999;box-shadow:0 8px 30px rgba(0,0,0,0.2);white-space:nowrap;font-weight:500;}
+.toast.show{animation:toast-in 0.25s ease forwards;}
+@keyframes pulse-wa{0%{box-shadow:0 3px 12px rgba(37,211,102,0.3);}70%{box-shadow:0 3px 20px rgba(37,211,102,0.5);}100%{box-shadow:0 3px 12px rgba(37,211,102,0.3);}}
+@keyframes pulse-tg{0%{box-shadow:0 3px 12px rgba(34,158,217,0.3);}70%{box-shadow:0 3px 20px rgba(34,158,217,0.5);}100%{box-shadow:0 3px 12px rgba(34,158,217,0.3);}}
+.btn-contact.btn-wa{animation:pulse-wa 2.5s infinite;}
+.btn-contact.btn-tg{animation:pulse-tg 2.5s 1.2s infinite;}
+.btn-contact:hover{animation:none;}
+
+@media(max-width:599px){
+  .grid{grid-template-columns:repeat(2,1fr);gap:8px;}
+  .grid-section{padding:0.7rem;}
+  .card-img{height:105px;font-size:36px;}
+  .card-body{padding:0.65rem;}
+  .card-title{font-size:12px;}
+  .price{font-size:15px;margin-bottom:8px;}
+  .btn-buy{font-size:9px;padding:8px 3px;gap:3px;}
+  .btn-buy svg{display:none;}
+  .hero h1{font-size:26px;}
+  .hero{padding:2.2rem 1rem 2rem;}
+  .frow{grid-template-columns:1fr;}
+  .header{height:54px;}
+  .btn-contact span{display:none;}
+  .btn-contact{padding:7px 10px;}
+  .filter-panel-grid{grid-template-columns:1fr;}
+  .search-bar-wrap{top:54px;}
+  .hero-stats{gap:6px;}
+  .stat-card{padding:8px 14px;}
+  .stat-num{font-size:17px;}
+}
+@media(min-width:600px) and (max-width:899px){.grid{grid-template-columns:repeat(2,1fr);gap:12px;}.card-img{height:145px;}}
+@media(min-width:900px) and (max-width:1099px){.grid{grid-template-columns:repeat(3,1fr);gap:14px;}.card-img{height:155px;}.card-title{font-size:14px;}}
+@media(min-width:1100px){.grid{grid-template-columns:repeat(4,1fr);gap:16px;}.card-img{height:160px;font-size:50px;}.card-title{font-size:15px;}.card-body{padding:1rem;}.price{font-size:19px;}.btn-buy{font-size:11px;padding:9px 6px;}}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <a class="logo" id="site-logo">
+    <div class="logo-mark">
+      <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+    </div>
+    <span class="logo-text">Fby<em class="logo-accent">t</em>sell</span>
+  </a>
+  <div class="header-right">
+    <button class="btn-theme" id="theme-toggle" onclick="toggleTheme()" title="থিম পরিবর্তন">
+      <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+    <a class="btn-contact btn-wa" id="header-wa" href="#" target="_blank">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.116 1.523 5.845L.057 23.886l6.186-1.441A11.934 11.934 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.651-.493-5.178-1.355l-.371-.219-3.674.856.897-3.567-.24-.386A9.944 9.944 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      <span>WhatsApp</span>
+    </a>
+    <a class="btn-contact btn-tg" id="header-tg" href="#" target="_blank">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="white"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L8.32 14.617l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.828.942z"/></svg>
+      <span>Telegram</span>
+    </a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-particles" id="hero-particles"></div>
+  <div class="hero-deco-circle-1"></div>
+  <div class="hero-deco-circle-2"></div>
+  <div class="hero-eyebrow">✦ বিশ্বস্ত ডিজিটাল মার্কেটপ্লেস</div>
+  <h1 id="site-hero">Premium <em>Digital</em> Products</h1>
+  <p class="hero-tagline" id="site-herodesc">YouTube, Facebook ও Telegram — সব ধরনের Digital Products কিনতে যোগাযোগ করুন</p>
+  <div class="hero-stats">
+    <div class="stat-card"><div class="stat-num">⚡</div><div class="stat-label">দ্রুত ডেলিভারি</div></div>
+    <div class="stat-card"><div class="stat-num">১০০%</div><div class="stat-label">বিশ্বস্ত</div></div>
+    <div class="stat-card"><div class="stat-num">🕐</div><div class="stat-label">২৪/৭ সাপোর্ট</div></div>
+  </div>
+</section>
+
+
+
+<div class="filter-bar" id="filter-bar">
+  <button class="filter-btn active" onclick="filterCat('all',this)">সব পণ্য</button>
+</div>
+
+<div class="search-bar-wrap">
+  <div class="search-box">
+    <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input class="search-input" id="search-input" type="text" placeholder="পণ্য খুঁজুন..." oninput="onSearch()" />
+    <button class="search-clear" id="search-clear" onclick="clearSearch()">✕</button>
+  </div>
+  <button class="btn-filter-toggle" id="filter-toggle-btn" onclick="toggleFilterPanel()">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+    ফিল্টার
+  </button>
+</div>
+
+<div class="filter-panel" id="filter-panel">
+  <div class="filter-panel-grid">
+    <div class="filter-group">
+      <label>সর্বোচ্চ দাম</label>
+      <div class="range-wrap">
+        <div class="range-val" id="price-val">৳ ২,০০,০০০</div>
+        <input type="range" id="price-range" min="1000" max="200000" step="1000" value="200000" oninput="updateRangeVal()" />
+        <div class="range-minmax"><span>৳ ১,০০০</span><span>৳ ২,০০,০০০</span></div>
+      </div>
+    </div>
+    <div class="filter-group">
+      <label>সর্বনিম্ন Subscribers</label>
+      <div class="range-wrap">
+        <div class="range-val" id="subs-val">১K+</div>
+        <input type="range" id="subs-range" min="1000" max="1000000" step="1000" value="1000" oninput="updateSubsVal()" />
+        <div class="range-minmax"><span>১K</span><span>১০ লক্ষ</span></div>
+      </div>
+    </div>
+    <div class="filter-group">
+      <label>সাজান</label>
+      <div class="sort-btns">
+        <button class="btn-filter active" onclick="setSort('default',this)">ডিফল্ট</button>
+        <button class="btn-filter" onclick="setSort('price_asc',this)">দাম: কম→বেশি</button>
+        <button class="btn-filter" onclick="setSort('price_desc',this)">দাম: বেশি→কম</button>
+        <button class="btn-filter" onclick="setSort('subs_desc',this)">Subscribers বেশি</button>
+        <button class="btn-filter" onclick="setSort('newest',this)">নতুন আগে</button>
+      </div>
+    </div>
+    <div class="filter-group">
+      <label>বিশেষ তথ্য</label>
+      <div class="sort-btns">
+        <button class="btn-filter active" onclick="setBadge('all',this)">সব</button>
+        <button class="btn-filter" onclick="setBadge('monetized',this)">Monetized</button>
+        <button class="btn-filter" onclick="setBadge('verified',this)">Verified</button>
+      </div>
+    </div>
+  </div>
+  <div class="filter-actions">
+    <button class="btn-apply" onclick="applyFilter()">ফিল্টার প্রয়োগ করুন</button>
+    <button class="btn-reset" onclick="resetFilter()">রিসেট</button>
+  </div>
+</div>
+
+<div class="results-bar" id="results-bar">
+  <span><span class="results-count" id="results-count">0</span> টি পণ্য পাওয়া গেছে</span>
+  <span id="active-filters" style="font-size:11px;color:var(--green);font-weight:600;"></span>
+</div>
+
+<div class="grid-section">
+  <div class="grid" id="product-grid"></div>
+</div>
+
+<footer class="footer">
+  <div class="footer-logo"><em id="footer-name">FbYtSell</em></div>
+  <div class="footer-divider"></div>
+  <div class="footer-sub">সব লেনদেন WhatsApp ও Telegram এর মাধ্যমে হয়</div>
+  <div class="footer-badges">
+    <span class="footer-badge">🔒 নিরাপদ</span>
+    <span class="footer-badge">✅ বিশ্বস্ত</span>
+    <span class="footer-badge">⚡ দ্রুত ডেলিভারি</span>
+    <span class="footer-badge">💬 ২৪/৭ সাপোর্ট</span>
+  </div>
+</footer>
+
+<div class="img-modal" id="imgModal" onclick="closeImgModal()">
+  <div class="img-modal-close">✕</div>
+  <img id="imgModalSrc" src="" alt="" />
+</div>
+<div class="admin-overlay" id="adminOverlay" onclick="closeAdmin()"></div>
+
+<div class="admin-panel" id="adminPanel">
+  <div id="pw-wrap">
+    <div class="admin-header">
+      <span class="admin-title">🔐 Admin Login</span>
+      <button class="admin-close" onclick="closeAdmin()">✕</button>
+    </div>
+    <div class="pw-screen">
+      <div style="font-size:48px;margin-bottom:16px;">🔐</div>
+      <h2>Admin Panel</h2>
+      <p>পাসওয়ার্ড দিয়ে প্রবেশ করুন</p>
+      <div style="width:100%;max-width:280px;">
+        <input type="password" id="pw-input" placeholder="পাসওয়ার্ড লিখুন..."
+          style="width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--border2);background:var(--bg3);color:var(--text);font-size:14px;font-family:'Hind Siliguri',sans-serif;margin-bottom:10px;outline:none;"
+          onkeydown="if(event.key==='Enter')checkPw()" />
+        <button class="btn-full" onclick="checkPw()">প্রবেশ করুন</button>
+        <p style="font-size:11px;color:var(--muted);margin-top:10px;text-align:center;">ডিফল্ট: admin123</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="admin-wrap" style="display:none;flex-direction:column;flex:1;">
+    <div class="admin-header">
+      <span class="admin-title">⚙️ Admin Panel</span>
+      <button class="admin-close" onclick="closeAdmin()">✕</button>
+    </div>
+    <div class="admin-tabs">
+      <div class="atab active" onclick="switchAtab('products',this)">পণ্য</div>
+      <div class="atab" onclick="switchAtab('categories',this)">ক্যাটাগরি</div>
+      <div class="atab" onclick="switchAtab('settings',this)">সেটিংস</div>
+    </div>
+    <div class="admin-body" id="atab-products">
+      <div class="stats-row">
+        <div class="stat-mini"><div class="stat-mini-num" id="as-total">0</div><div class="stat-mini-label">মোট পণ্য</div></div>
+        <div class="stat-mini"><div class="stat-mini-num" id="as-cats">0</div><div class="stat-mini-label">ক্যাটাগরি</div></div>
+        <div class="stat-mini"><div class="stat-mini-num" id="as-today">0</div><div class="stat-mini-label">আজকের</div></div>
+      </div>
+      <div style="background:var(--bg3);border:1.5px solid var(--border);border-radius:14px;padding:1.1rem;margin-bottom:14px;">
+        <div class="section-label" id="pform-title">নতুন পণ্য যোগ করুন</div>
+        <div class="frow">
+          <div class="fg"><label>ক্যাটাগরি</label><select id="af-type"></select></div>
+          <div class="fg"><label>পণ্যের নাম</label><input id="af-name" type="text" placeholder="Channel/Page নাম" /></div>
+        </div>
+        <div class="frow">
+          <div class="fg"><label>Subscribers/Followers</label><input id="af-subs-num" type="number" placeholder="540000" /></div>
+          <div class="fg"><label>দাম (৳)</label><input id="af-price" type="number" placeholder="12000" /></div>
+        </div>
+        <div class="frow">
+          <div class="fg"><label>বিশেষ তথ্য</label><input id="af-badge" type="text" placeholder="Monetized / Verified" /></div>
+          <div class="fg"><label>ইমোজি</label><input id="af-icon" type="text" placeholder="📺 🎮 📘" /></div>
+        </div>
+        <div class="fg"><label>বিস্তারিত বিবরণ</label><textarea id="af-desc" placeholder="পণ্য সম্পর্কে বিস্তারিত লিখুন..."></textarea></div>
+        <div class="prod-link-wrap">
+          <label>🔗 Channel/Page Link (ঐচ্ছিক)</label>
+          <input id="af-link" type="url" placeholder="https://youtube.com/channel/..." />
+          <div class="prod-link-hint">YouTube, Facebook বা Telegram লিংক দিন — card এ দেখাবে</div>
+        </div>
+        <div class="divider"></div>
+        <div class="fg">
+          <label>Cover Image</label>
+          <div class="img-tabs">
+            <button class="img-tab-btn active" onclick="switchImgTab('file','cover',this)">📁 ফাইল</button>
+            <button class="img-tab-btn" onclick="switchImgTab('url','cover',this)">🔗 URL</button>
+          </div>
+          <div id="cover-file-wrap"><div class="upload-area"><input type="file" accept="image/*" onchange="handleACover(event)" /><div class="ui">🖼️</div><p>ক্লিক করুন <span>Cover আপলোড</span></p></div></div>
+          <div class="url-input-wrap" id="cover-url-wrap"><input type="url" id="af-cover-url" placeholder="https://i.imgur.com/example.jpg" oninput="previewCoverUrl()" /><div class="thumb-row" id="cover-url-preview"></div></div>
+          <div class="thumb-row" id="acover-preview"></div>
+        </div>
+        <div class="fg">
+          <label>Analytics Screenshots</label>
+          <div class="img-tabs">
+            <button class="img-tab-btn active" onclick="switchImgTab('file','analytics',this)">📁 ফাইল</button>
+            <button class="img-tab-btn" onclick="switchImgTab('url','analytics',this)">🔗 URL</button>
+          </div>
+          <div id="analytics-file-wrap"><div class="upload-area"><input type="file" accept="image/*" multiple onchange="handleAAnalytics(event)" /><div class="ui">📊</div><p>আপলোড করুন <span>একাধিক ছবি</span></p></div></div>
+          <div class="url-input-wrap" id="analytics-url-wrap"><input type="url" id="af-analytics-url" placeholder="https://i.imgur.com/analytics.jpg" /><button class="url-preview-btn" onclick="addAnalyticsUrl()">+ URL যোগ করুন</button><div class="thumb-row" id="analytics-url-preview"></div></div>
+          <div class="thumb-row" id="aanalytics-preview"></div>
+        </div>
+        <input type="hidden" id="af-edit-idx" value="-1" />
+        <button class="btn-full" id="af-btn" onclick="saveAdminProduct()">পণ্য যোগ করুন</button>
+      </div>
+      <div class="section-label">পণ্যের তালিকা</div>
+      <div id="admin-prod-list"></div>
+    </div>
+    <div class="admin-body" id="atab-categories" style="display:none;">
+      <div style="background:var(--bg3);border:1.5px solid var(--border);border-radius:14px;padding:1.1rem;margin-bottom:14px;">
+        <div class="section-label" id="cform-title">নতুন ক্যাটাগরি যোগ করুন</div>
+        <div class="frow"><div class="fg"><label>ক্যাটাগরির নাম</label><input id="cf-name" type="text" placeholder="Telegram Channel" /></div><div class="fg"><label>ID (ইংরেজি)</label><input id="cf-id" type="text" placeholder="telegram" /></div></div>
+        <div class="frow"><div class="fg"><label>ইমোজি</label><input id="cf-emoji" type="text" placeholder="✈️" /></div><div class="fg"><label>Badge রঙ</label><input id="cf-color" type="text" placeholder="#229ED9" /></div></div>
+        <div class="fg"><label>Badge background</label><input id="cf-bg" type="text" placeholder="rgba(34,158,217,0.15)" /></div>
+        <input type="hidden" id="cf-edit-idx" value="-1" />
+        <button class="btn-full" id="cf-btn" onclick="saveCategory()">ক্যাটাগরি যোগ করুন</button>
+      </div>
+      <div class="section-label">ক্যাটাগরির তালিকা</div>
+      <div id="cat-list"></div>
+    </div>
+    <div class="admin-body" id="atab-settings" style="display:none;">
+      <div class="section-label">সাইটের নাম ও পরিচয়</div>
+      <div class="fg"><label>সাইটের নাম</label><input id="ss-name" type="text" oninput="livePreview()" /></div>
+      <div class="fg"><label>Hero শিরোনাম</label><input id="ss-hero" type="text" /></div>
+      <div class="fg"><label>Hero বিবরণ</label><input id="ss-herodesc" type="text" /></div>
+      <div class="divider"></div>
+      <div class="section-label">যোগাযোগ সেটিংস</div>
+      <div class="fg"><label>WhatsApp নম্বর</label><input id="ss-wa" type="text" oninput="livePreview()" /></div>
+      <div class="fg"><label>Telegram Username</label><input id="ss-tg" type="text" oninput="livePreview()" /></div>
+      <div style="margin-bottom:12px;"><span class="preview-chip chip-wa">📱 <span id="prev-wa">—</span></span><span class="preview-chip chip-tg2">✈️ @<span id="prev-tg">—</span></span></div>
+      <div class="divider"></div>
+      <div class="section-label">পাসওয়ার্ড পরিবর্তন</div>
+      <div class="fg"><label>নতুন পাসওয়ার্ড</label><input id="ss-pw" type="password" placeholder="খালি রাখলে পরিবর্তন হবে না" /></div>
+      <button class="btn-full" onclick="saveSettings()">সেটিংস সেভ করুন</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const DEFAULT_CATEGORIES=[
+  {id:'youtube',name:'YouTube Channel',emoji:'📺',color:'#E05A4A',bg:'rgba(224,90,74,0.1)'},
+  {id:'facebook',name:'Facebook Page',emoji:'📘',color:'#2C7BE5',bg:'rgba(44,123,229,0.1)'},
+  {id:'telegram',name:'Telegram Channel',emoji:'✈️',color:'#229ED9',bg:'rgba(34,158,217,0.1)'},
+];
+const DEMO_PRODUCTS=[
+  {type:'youtube',name:'TechBD Official',price:'95000',subsNum:1200000,badge:'Monetized ✅',icon:'📺',desc:'বাংলাদেশের সবচেয়ে জনপ্রিয় টেক রিভিউ চ্যানেল। সম্পূর্ণ Monetized, AdSense সহ।',cover:null,analytics:[],link:'https://youtube.com',createdAt:new Date().toISOString()},
+  {type:'youtube',name:'Cooking With Rima',price:'42000',subsNum:540000,badge:'Monetized ✅',icon:'🍳',desc:'রান্না বিষয়ক চ্যানেল। প্রতি মাসে ভালো আয় হয়। পুরনো ও বিশ্বস্ত।',cover:null,analytics:[],link:'https://youtube.com',createdAt:new Date().toISOString()},
+  {type:'youtube',name:'Gaming Zone BD',price:'28000',subsNum:210000,badge:'Monetized ✅',icon:'🎮',desc:'গেমিং চ্যানেল, Monetization চালু। Free Fire ও PUBG কন্টেন্ট।',cover:null,analytics:[],link:'https://youtube.com',createdAt:new Date().toISOString()},
+  {type:'youtube',name:'Kids Story BD',price:'18000',subsNum:88000,badge:'',icon:'🧒',desc:'শিশুদের গল্পের চ্যানেল। পারিবারিক কন্টেন্ট। বিজ্ঞাপনদাতাদের পছন্দের niche।',cover:null,analytics:[],link:'https://youtube.com',createdAt:new Date().toISOString()},
+  {type:'youtube',name:'Motivational BD',price:'32000',subsNum:320000,badge:'Monetized ✅',icon:'💪',desc:'মোটিভেশনাল ও লাইফস্টাইল চ্যানেল। উচ্চ engagement rate।',cover:null,analytics:[],link:'https://youtube.com',createdAt:new Date().toISOString()},
+  {type:'youtube',name:'DIY Craft World',price:'22000',subsNum:145000,badge:'Monetized ✅',icon:'✂️',desc:'হাতের কাজ ও DIY craft চ্যানেল। বিদেশী দর্শক বেশি — ভালো CPM।',cover:null,analytics:[],link:'https://youtube.com',createdAt:new Date().toISOString()},
+  {type:'youtube',name:'Bangla Health Tips',price:'38000',subsNum:430000,badge:'Monetized ✅',icon:'🏥',desc:'স্বাস্থ্য বিষয়ক চ্যানেল। ডাক্তারের পরামর্শ ও ঘরোয়া চিকিৎসা।',cover:null,analytics:[],link:'https://youtube.com',createdAt:new Date().toISOString()},
+  {type:'youtube',name:'Travel BD Vlogs',price:'15000',subsNum:67000,badge:'',icon:'✈️',desc:'বাংলাদেশের বিভিন্ন স্থান ভ্রমণ vlog। Niche audience।',cover:null,analytics:[],link:'https://youtube.com',createdAt:new Date().toISOString()},
+  {type:'facebook',name:'BD Fashion Store',price:'35000',subsNum:280000,badge:'Verified ✅',icon:'👗',desc:'ফ্যাশন ও লাইফস্টাইল পেজ। Blue Tick Verified। ভালো organic reach।',cover:null,analytics:[],link:'https://facebook.com',createdAt:new Date().toISOString()},
+  {type:'facebook',name:'News 24 BD',price:'58000',subsNum:620000,badge:'Verified ✅',icon:'📰',desc:'নিউজ পেজ, পুরনো ও বিশ্বস্ত। ৩ লক্ষেরও বেশি active follower।',cover:null,analytics:[],link:'https://facebook.com',createdAt:new Date().toISOString()},
+  {type:'facebook',name:'Funny Moments BD',price:'18000',subsNum:95000,badge:'',icon:'😂',desc:'ফানি ভিডিও পেজ। তরুণ অডিয়েন্স বেশি। ভাইরাল কন্টেন্ট রেডি।',cover:null,analytics:[],link:'https://facebook.com',createdAt:new Date().toISOString()},
+  {type:'facebook',name:'BD Gadgets Review',price:'45000',subsNum:380000,badge:'Verified ✅',icon:'📱',desc:'গ্যাজেট রিভিউ পেজ। tech-savvy দর্শক। স্পন্সরশিপ সুযোগ বেশি।',cover:null,analytics:[],link:'https://facebook.com',createdAt:new Date().toISOString()},
+  {type:'facebook',name:'Recipes BD',price:'25000',subsNum:175000,badge:'',icon:'🍛',desc:'রান্নার রেসিপি পেজ। মহিলা দর্শক বেশি। নিয়মিত engagement।',cover:null,analytics:[],link:'https://facebook.com',createdAt:new Date().toISOString()},
+  {type:'telegram',name:'BD Invest Tips',price:'22000',subsNum:48000,badge:'Premium',icon:'💰',desc:'বিনিয়োগ ও শেয়ার মার্কেট টিপস চ্যানেল। প্রিমিয়াম সাবস্ক্রাইবার বেশি।',cover:null,analytics:[],link:'https://t.me',createdAt:new Date().toISOString()},
+  {type:'telegram',name:'Movie Zone BD',price:'12000',subsNum:32000,badge:'',icon:'🎬',desc:'বাংলা ও হিন্দি মুভি চ্যানেল। প্রতিদিন অনেক মুভি পোস্ট হয়।',cover:null,analytics:[],link:'https://t.me',createdAt:new Date().toISOString()},
+  {type:'telegram',name:'Crypto BD Signals',price:'55000',subsNum:72000,badge:'Premium',icon:'₿',desc:'ক্রিপ্টো সিগনাল চ্যানেল। premium subscriber অনেক বেশি। মাসিক আয় ভালো।',cover:null,analytics:[],link:'https://t.me',createdAt:new Date().toISOString()},
+  {type:'telegram',name:'Job Circular BD',price:'18000',subsNum:95000,badge:'',icon:'💼',desc:'সরকারি ও বেসরকারি চাকরির বিজ্ঞপ্তি চ্যানেল। অনেক active member।',cover:null,analytics:[],link:'https://t.me',createdAt:new Date().toISOString()},
+  {type:'telegram',name:'Study Materials BD',price:'28000',subsNum:115000,badge:'Premium',icon:'📚',desc:'HSC, বিশ্ববিদ্যালয় ভর্তি ও চাকরির পড়াশোনার সামগ্রী।',cover:null,analytics:[],link:'https://t.me',createdAt:new Date().toISOString()},
+];
+
+let products=JSON.parse(localStorage.getItem('fbs_products')||'null');
+if(products===null){products=DEMO_PRODUCTS;localStorage.setItem('fbs_products',JSON.stringify(products));}
+products=products.map(p=>({link:'',...p}));
+let categories=JSON.parse(localStorage.getItem('fbs_categories')||'null')||DEFAULT_CATEGORIES;
+let settings=JSON.parse(localStorage.getItem('fbs_settings')||'null')||{name:'FbYtSell',hero:'Premium Digital Products',herodesc:'YouTube, Facebook ও Telegram — সব ধরনের Digital Products কিনতে যোগাযোগ করুন',wa:'8801943027547',tg:'mehedi2035',pw:'admin123'};
+
+let acoverUrl=null,aanalyticsUrls=[],currentFilter='all',adminUnlocked=false;
+let searchQ='',maxPrice=200000,minSubsNum=1000,sortMode='default',badgeFilter='all',filterOpen=false;
+let coverMode='file',analyticsMode='file',analyticsUrlList=[];
+
+function saveAll(){localStorage.setItem('fbs_products',JSON.stringify(products));localStorage.setItem('fbs_categories',JSON.stringify(categories));localStorage.setItem('fbs_settings',JSON.stringify(settings));}
+
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';t.classList.remove('show');void t.offsetWidth;t.classList.add('show');setTimeout(()=>{t.style.display='none';t.classList.remove('show');},2500);}
+function openImgModal(src){document.getElementById('imgModalSrc').src=src;document.getElementById('imgModal').classList.add('open');}
+function closeImgModal(){document.getElementById('imgModal').classList.remove('open');}
+function openAdmin(){document.getElementById('adminOverlay').classList.add('open');document.getElementById('adminPanel').classList.add('open');if(adminUnlocked)showAdminMain();}
+function closeAdmin(){document.getElementById('adminOverlay').classList.remove('open');document.getElementById('adminPanel').classList.remove('open');}
+function showAdminMain(){document.getElementById('pw-wrap').style.display='none';document.getElementById('admin-wrap').style.display='flex';loadSettingsForm();renderAdminList();renderCatList();populateCatSelect();updateStats();}
+function checkPw(){if(document.getElementById('pw-input').value===settings.pw){adminUnlocked=true;showAdminMain();toast('স্বাগতম! ✅');}else toast('পাসওয়ার্ড ভুল!');}
+function switchAtab(tab,el){document.querySelectorAll('.atab').forEach(t=>t.classList.remove('active'));el.classList.add('active');['products','categories','settings'].forEach(t=>{document.getElementById('atab-'+t).style.display=t===tab?'block':'none';});}
+
+function switchImgTab(mode,section,el){
+  const group=el.closest('.fg');group.querySelectorAll('.img-tab-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active');
+  if(section==='cover'){coverMode=mode;document.getElementById('cover-file-wrap').style.display=mode==='file'?'block':'none';document.getElementById('cover-url-wrap').style.display=mode==='url'?'block':'none';if(mode==='file'){acoverUrl=null;document.getElementById('af-cover-url').value='';document.getElementById('cover-url-preview').innerHTML='';}}
+  else{analyticsMode=mode;document.getElementById('analytics-file-wrap').style.display=mode==='file'?'block':'none';document.getElementById('analytics-url-wrap').style.display=mode==='url'?'block':'none';if(mode==='file'){analyticsUrlList=[];document.getElementById('analytics-url-preview').innerHTML='';}}
+}
+function previewCoverUrl(){const url=document.getElementById('af-cover-url').value.trim();if(url){acoverUrl=url;document.getElementById('cover-url-preview').innerHTML=`<img class="thumb" src="${url}" style="width:72px;height:56px;" onerror="this.style.opacity=0.3" />`;}else{acoverUrl=null;document.getElementById('cover-url-preview').innerHTML='';}}
+function addAnalyticsUrl(){const url=document.getElementById('af-analytics-url').value.trim();if(!url){toast('URL দিন!');return;}analyticsUrlList.push(url);aanalyticsUrls=[...analyticsUrlList];document.getElementById('af-analytics-url').value='';renderAnalyticsUrlPreview();toast('URL যোগ হয়েছে! ✅');}
+function renderAnalyticsUrlPreview(){document.getElementById('analytics-url-preview').innerHTML=analyticsUrlList.map((u,i)=>`<div style="position:relative;display:inline-block;"><img class="thumb" src="${u}" onclick="openImgModal('${u}')" onerror="this.style.opacity=0.3" /><button onclick="removeAnalyticsUrl(${i})" style="position:absolute;top:-4px;right:-4px;width:14px;height:14px;border-radius:50%;background:#E05A4A;border:none;color:#fff;font-size:9px;cursor:pointer;line-height:14px;text-align:center;padding:0;">✕</button></div>`).join('');}
+function removeAnalyticsUrl(i){analyticsUrlList.splice(i,1);aanalyticsUrls=[...analyticsUrlList];renderAnalyticsUrlPreview();}
+
+function buildFilterBar(){
+  const bar=document.getElementById('filter-bar');
+  bar.innerHTML=`<button class="filter-btn ${currentFilter==='all'?'active':''}" onclick="filterCat('all',this)">✦ সব পণ্য</button>`;
+  categories.forEach(c=>{bar.innerHTML+=`<button class="filter-btn ${currentFilter===c.id?'active':''}" onclick="filterCat('${c.id}',this)">${c.emoji} ${c.name}</button>`;});
+}
+function filterCat(cat,btn){currentFilter=cat;document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderGrid();}
+function onSearch(){searchQ=document.getElementById('search-input').value.trim().toLowerCase();document.getElementById('search-clear').style.display=searchQ?'block':'none';renderGrid();}
+function clearSearch(){document.getElementById('search-input').value='';searchQ='';document.getElementById('search-clear').style.display='none';renderGrid();}
+function toggleFilterPanel(){filterOpen=!filterOpen;document.getElementById('filter-panel').classList.toggle('open',filterOpen);document.getElementById('filter-toggle-btn').classList.toggle('active',filterOpen);}
+function updateRangeVal(){const v=parseInt(document.getElementById('price-range').value);document.getElementById('price-val').textContent='৳ '+v.toLocaleString('bn');}
+function updateSubsVal(){const v=parseInt(document.getElementById('subs-range').value);document.getElementById('subs-val').textContent=formatSubs(v)+'+';}
+function formatSubs(n){if(n>=1000000)return(n/1000000).toFixed(1)+'M';if(n>=1000)return Math.round(n/1000)+'K';return n.toString();}
+function setSort(mode,el){el.closest('.sort-btns').querySelectorAll('.btn-filter').forEach(b=>b.classList.remove('active'));el.classList.add('active');sortMode=mode;}
+function setBadge(mode,el){el.closest('.sort-btns').querySelectorAll('.btn-filter').forEach(b=>b.classList.remove('active'));el.classList.add('active');badgeFilter=mode;}
+function applyFilter(){maxPrice=parseInt(document.getElementById('price-range').value);minSubsNum=parseInt(document.getElementById('subs-range').value);toggleFilterPanel();renderGrid();updateActiveFiltersLabel();}
+function resetFilter(){maxPrice=200000;minSubsNum=1000;sortMode='default';badgeFilter='all';document.getElementById('price-range').value=200000;document.getElementById('subs-range').value=1000;updateRangeVal();updateSubsVal();document.querySelectorAll('.sort-btns').forEach(g=>{g.querySelectorAll('.btn-filter').forEach(b=>b.classList.remove('active'));const first=g.querySelector('.btn-filter');if(first)first.classList.add('active');});updateActiveFiltersLabel();renderGrid();toast('ফিল্টার রিসেট হয়েছে!');}
+function updateActiveFiltersLabel(){const active=[];if(maxPrice<200000)active.push('দাম: ৳'+maxPrice.toLocaleString());if(minSubsNum>1000)active.push('Subs: '+formatSubs(minSubsNum)+'+');if(sortMode!=='default')active.push('সাজানো');if(badgeFilter!=='all')active.push(badgeFilter);document.getElementById('active-filters').textContent=active.length?'✦ '+active.join(' · '):'';}
+function getFiltered(){
+  let list=currentFilter==='all'?[...products]:products.filter(p=>p.type===currentFilter);
+  if(searchQ)list=list.filter(p=>(p.name||'').toLowerCase().includes(searchQ)||(p.desc||'').toLowerCase().includes(searchQ)||(p.badge||'').toLowerCase().includes(searchQ));
+  list=list.filter(p=>parseInt(p.price)<=maxPrice).filter(p=>(p.subsNum||0)>=minSubsNum);
+  if(badgeFilter==='monetized')list=list.filter(p=>(p.badge||'').toLowerCase().includes('monetized'));
+  if(badgeFilter==='verified')list=list.filter(p=>(p.badge||'').toLowerCase().includes('verified'));
+  if(sortMode==='price_asc')list.sort((a,b)=>parseInt(a.price)-parseInt(b.price));
+  else if(sortMode==='price_desc')list.sort((a,b)=>parseInt(b.price)-parseInt(a.price));
+  else if(sortMode==='subs_desc')list.sort((a,b)=>(b.subsNum||0)-(a.subsNum||0));
+  else if(sortMode==='newest')list.sort((a,b)=>new Date(b.createdAt||0)-new Date(a.createdAt||0));
+  return list;
+}
+function applySettings(){
+  document.title=settings.name+' — Digital Products';
+  const logo=document.getElementById('site-logo');
+  logo.innerHTML=`<div class="logo-mark"><svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:white;"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div><span class="logo-text">${settings.name.slice(0,-4)}<em class="logo-accent">${settings.name.slice(-4,3)}</em>${settings.name.slice(3)}</span>`;
+  logo.innerHTML=`<div class="logo-mark"><svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:white;"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div><span class="logo-text">${settings.name}</span>`;
+  document.getElementById('site-hero').textContent=settings.hero;
+  document.getElementById('site-herodesc').textContent=settings.herodesc;
+  document.getElementById('footer-name').textContent=settings.name;
+  document.getElementById('header-wa').href=`https://wa.me/${settings.wa}`;
+  document.getElementById('header-tg').href=`https://t.me/${settings.tg}`;
+}
+function getCat(id){return categories.find(c=>c.id===id)||{name:id,emoji:'📦',color:'#8A8070',bg:'rgba(138,128,112,0.1)'};}
+
+function renderGrid(){
+  const grid=document.getElementById('product-grid');
+  const filtered=getFiltered();
+  document.getElementById('results-count').textContent=filtered.length;
+  if(!filtered.length){grid.innerHTML=`<div class="no-results"><div class="no-results-icon">🔍</div><p>কোনো পণ্য পাওয়া যায়নি</p><span style="font-size:12px;color:var(--muted);">ফিল্টার পরিবর্তন করুন অথবা <button onclick="resetFilter();clearSearch();" style="background:none;border:none;color:var(--green);cursor:pointer;font-size:12px;font-family:'Hind Siliguri',sans-serif;font-weight:600;">রিসেট করুন</button></span></div>`;return;}
+  grid.innerHTML=filtered.map(p=>{
+    const cat=getCat(p.type);
+    const waMsg=encodeURIComponent(`আমি ${p.name} (৳${Number(p.price).toLocaleString()}) সম্পর্কে জানতে চাই`);
+    const analyticsHtml=p.analytics&&p.analytics.length?`<div class="analytics-row">${p.analytics.map(u=>`<div class="analytics-thumb" onclick="openImgModal('${u}')"><img src="${u}" /></div>`).join('')}</div>`:'';
+    const imgHtml=p.cover?`<img src="${p.cover}" alt="${p.name}" /><div class="card-img-overlay"></div>`:(p.icon||cat.emoji);
+    const subsDisplay=p.subsNum?formatSubs(p.subsNum):(p.subs||'');
+    const linkBtn=p.link?`<a class="card-link-btn" href="${p.link}" target="_blank" onclick="event.stopPropagation()"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>${p.type==='facebook'?'Page দেখুন':'Channel দেখুন'}</a>`:'';
+    return `<div class="product-card">
+      <div class="card-img">${imgHtml}</div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="badge" style="background:${cat.bg};color:${cat.color};border:1px solid ${cat.color}22;">${cat.emoji} ${cat.name}</span>
+          ${p.badge?`<span class="badge-info">${p.badge}</span>`:''}
+        </div>
+        <div class="card-title">${p.name}</div>
+        ${p.desc?`<div class="card-desc">${p.desc}</div>`:''}
+        ${subsDisplay?`<div class="card-meta"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> ${subsDisplay}</div>`:''}
+        ${linkBtn}${analyticsHtml}
+        <div class="price"><span class="price-currency">৳</span>${Number(p.price).toLocaleString()}</div>
+        <div class="btn-row">
+          <a class="btn-buy btn-buy-wa" href="https://wa.me/${settings.wa}?text=${waMsg}" target="_blank">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.116 1.523 5.845L.057 23.886l6.186-1.441A11.934 11.934 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.651-.493-5.178-1.355l-.371-.219-3.674.856.897-3.567-.24-.386A9.944 9.944 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+            WhatsApp
+          </a>
+          <a class="btn-buy btn-buy-tg" href="https://t.me/${settings.tg}" target="_blank">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="white"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L8.32 14.617l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.828.942z"/></svg>
+            Telegram
+          </a>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  setTimeout(()=>{document.querySelectorAll('.product-card').forEach((c,i)=>{setTimeout(()=>c.classList.add('visible'),i*45);});},20);
+}
+
+function updateStats(){document.getElementById('as-total').textContent=products.length;document.getElementById('as-cats').textContent=categories.length;const today=new Date().toDateString();document.getElementById('as-today').textContent=products.filter(p=>new Date(p.createdAt||0).toDateString()===today).length;}
+function renderAdminList(){
+  updateStats();const list=document.getElementById('admin-prod-list');
+  if(!products.length){list.innerHTML='<div style="text-align:center;padding:1.5rem;color:var(--muted);font-size:13px;">কোনো পণ্য নেই</div>';return;}
+  list.innerHTML=products.map((p,i)=>{const cat=getCat(p.type);return `<div class="prod-mini"><div class="prod-mini-icon">${p.cover?`<img src="${p.cover}" />`:(p.icon||cat.emoji)}</div><div class="prod-mini-info"><div class="prod-mini-name">${p.name}</div><div class="prod-mini-sub" style="color:${cat.color}">${cat.emoji} ${cat.name} ${p.subsNum?'· '+formatSubs(p.subsNum):''}</div><div class="prod-mini-price">৳ ${Number(p.price).toLocaleString()}${p.link?` · <a href="${p.link}" target="_blank" style="color:var(--tg);font-size:10px;">🔗</a>`:''}</div></div><div class="prod-mini-actions"><button class="btn-e" onclick="editAdminProduct(${i})">Edit</button><button class="btn-d" onclick="deleteAdminProduct(${i})">Del</button></div></div>`;}).join('');
+}
+function populateCatSelect(){const sel=document.getElementById('af-type');const cur=sel.value;sel.innerHTML=categories.map(c=>`<option value="${c.id}">${c.emoji} ${c.name}</option>`).join('');if(cur)sel.value=cur;}
+function renderCatList(){const list=document.getElementById('cat-list');if(!categories.length){list.innerHTML='<div style="text-align:center;padding:1rem;color:var(--muted);font-size:13px;">কোনো ক্যাটাগরি নেই</div>';return;}list.innerHTML=categories.map((c,i)=>`<div class="cat-item"><div class="cat-emoji">${c.emoji}</div><div class="cat-info"><div class="cat-name">${c.name}</div><div class="cat-color"><span class="color-preview" style="background:${c.color}"></span>${c.id}</div></div><div class="cat-actions"><button class="btn-e" onclick="editCategory(${i})">Edit</button><button class="btn-d" onclick="deleteCategory(${i})">Del</button></div></div>`).join('');}
+function saveCategory(){const name=document.getElementById('cf-name').value.trim();const id=document.getElementById('cf-id').value.trim().toLowerCase().replace(/\s+/g,'_');const emoji=document.getElementById('cf-emoji').value.trim()||'📦';const color=document.getElementById('cf-color').value.trim()||'#8A8070';const bg=document.getElementById('cf-bg').value.trim()||'rgba(138,128,112,0.1)';if(!name||!id){toast('নাম ও ID দিন!');return;}const cat={id,name,emoji,color,bg};const idx=parseInt(document.getElementById('cf-edit-idx').value);if(idx>=0){categories[idx]=cat;toast('আপডেট হয়েছে! ✅');}else{if(categories.find(c=>c.id===id)){toast('এই ID আছে!');return;}categories.push(cat);toast('যোগ হয়েছে! ✅');}document.getElementById('cf-edit-idx').value=-1;document.getElementById('cf-btn').textContent='ক্যাটাগরি যোগ করুন';document.getElementById('cform-title').textContent='নতুন ক্যাটাগরি যোগ করুন';['cf-name','cf-id','cf-emoji','cf-color','cf-bg'].forEach(id=>document.getElementById(id).value='');saveAll();renderCatList();buildFilterBar();populateCatSelect();updateStats();}
+function editCategory(i){const c=categories[i];document.getElementById('cf-name').value=c.name;document.getElementById('cf-id').value=c.id;document.getElementById('cf-emoji').value=c.emoji;document.getElementById('cf-color').value=c.color;document.getElementById('cf-bg').value=c.bg;document.getElementById('cf-edit-idx').value=i;document.getElementById('cf-btn').textContent='আপডেট করুন';document.getElementById('cform-title').textContent='ক্যাটাগরি এডিট করুন';document.getElementById('atab-categories').scrollTop=0;}
+function deleteCategory(i){if(!confirm('মুছলে এর সব পণ্যও মুছবে। নিশ্চিত?'))return;const id=categories[i].id;categories.splice(i,1);products=products.filter(p=>p.type!==id);saveAll();renderCatList();buildFilterBar();populateCatSelect();renderAdminList();renderGrid();updateStats();toast('মুছে ফেলা হয়েছে!');}
+function handleACover(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{acoverUrl=ev.target.result;document.getElementById('acover-preview').innerHTML=`<img class="thumb" src="${acoverUrl}" style="width:72px;height:56px;" />`;};r.readAsDataURL(f);}
+function handleAAnalytics(e){const files=Array.from(e.target.files);aanalyticsUrls=[];let done=0;files.forEach((f,i)=>{const r=new FileReader();r.onload=ev=>{aanalyticsUrls[i]=ev.target.result;done++;if(done===files.length)document.getElementById('aanalytics-preview').innerHTML=aanalyticsUrls.map(u=>`<img class="thumb" src="${u}" onclick="openImgModal('${u}')" />`).join('');};r.readAsDataURL(f);});}
+function saveAdminProduct(){const name=document.getElementById('af-name').value.trim();const price=document.getElementById('af-price').value.trim();if(!name||!price){toast('নাম ও দাম দিন!');return;}const subsNum=parseInt(document.getElementById('af-subs-num').value)||0;const finalAnalytics=analyticsMode==='url'?[...analyticsUrlList]:aanalyticsUrls;const p={type:document.getElementById('af-type').value,name,price,subsNum,subs:subsNum?formatSubs(subsNum):'',badge:document.getElementById('af-badge').value||'',icon:document.getElementById('af-icon').value.trim(),desc:document.getElementById('af-desc').value.trim(),link:document.getElementById('af-link').value.trim(),cover:acoverUrl,analytics:finalAnalytics,createdAt:new Date().toISOString()};const idx=parseInt(document.getElementById('af-edit-idx').value);if(idx>=0){products[idx]=p;toast('আপডেট হয়েছে! ✅');}else{products.push(p);toast('পণ্য যোগ হয়েছে! ✅');}saveAll();resetAdminForm();renderAdminList();renderGrid();}
+function resetAdminForm(){['af-name','af-price','af-subs-num','af-badge','af-icon','af-desc','af-link','af-cover-url','af-analytics-url'].forEach(id=>document.getElementById(id).value='');document.getElementById('af-edit-idx').value=-1;document.getElementById('af-btn').textContent='পণ্য যোগ করুন';document.getElementById('pform-title').textContent='নতুন পণ্য যোগ করুন';acoverUrl=null;aanalyticsUrls=[];analyticsUrlList=[];document.getElementById('acover-preview').innerHTML='';document.getElementById('aanalytics-preview').innerHTML='';document.getElementById('cover-url-preview').innerHTML='';document.getElementById('analytics-url-preview').innerHTML='';}
+function editAdminProduct(i){const p=products[i];document.getElementById('af-type').value=p.type;document.getElementById('af-name').value=p.name;document.getElementById('af-subs-num').value=p.subsNum||'';document.getElementById('af-price').value=p.price;document.getElementById('af-badge').value=p.badge;document.getElementById('af-icon').value=p.icon;document.getElementById('af-desc').value=p.desc;document.getElementById('af-link').value=p.link||'';document.getElementById('af-edit-idx').value=i;document.getElementById('af-btn').textContent='আপডেট করুন';document.getElementById('pform-title').textContent='পণ্য এডিট করুন';acoverUrl=p.cover;aanalyticsUrls=[...(p.analytics||[])];analyticsUrlList=[...(p.analytics||[])];document.getElementById('acover-preview').innerHTML=p.cover?`<img class="thumb" src="${p.cover}" style="width:72px;height:56px;" />`:'';document.getElementById('aanalytics-preview').innerHTML=(p.analytics||[]).map(u=>`<img class="thumb" src="${u}" />`).join('');document.getElementById('atab-products').scrollTop=0;}
+function deleteAdminProduct(i){if(!confirm('মুছে ফেলবেন?'))return;products.splice(i,1);saveAll();renderAdminList();renderGrid();toast('মুছে ফেলা হয়েছে!');}
+function loadSettingsForm(){document.getElementById('ss-name').value=settings.name;document.getElementById('ss-hero').value=settings.hero;document.getElementById('ss-herodesc').value=settings.herodesc;document.getElementById('ss-wa').value=settings.wa;document.getElementById('ss-tg').value=settings.tg;livePreview();}
+function livePreview(){document.getElementById('prev-wa').textContent=document.getElementById('ss-wa').value||'—';document.getElementById('prev-tg').textContent=document.getElementById('ss-tg').value||'—';}
+function saveSettings(){settings.name=document.getElementById('ss-name').value.trim()||settings.name;settings.hero=document.getElementById('ss-hero').value.trim()||settings.hero;settings.herodesc=document.getElementById('ss-herodesc').value.trim()||settings.herodesc;settings.wa=document.getElementById('ss-wa').value.trim()||settings.wa;settings.tg=document.getElementById('ss-tg').value.trim()||settings.tg;const np=document.getElementById('ss-pw').value.trim();if(np){settings.pw=np;document.getElementById('ss-pw').value='';}saveAll();applySettings();renderGrid();toast('সেটিংস সেভ হয়েছে! ✅');}
+
+// ডিফল্ট Light Mode — dark mode শুধু user toggle করলে
+let isDark=localStorage.getItem('fbs_theme')==='dark';
+function applyTheme(){if(isDark)document.body.classList.add('dark-mode');else document.body.classList.remove('dark-mode');}
+function toggleTheme(){isDark=!isDark;localStorage.setItem('fbs_theme',isDark?'dark':'light');applyTheme();}
+applyTheme();
+
+(function(){const c=document.getElementById('hero-particles');if(!c)return;for(let i=0;i<14;i++){const p=document.createElement('div');p.className='particle';const s=Math.random()*4+2;p.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;bottom:${Math.random()*40}px;animation-duration:${Math.random()*5+4}s;animation-delay:${Math.random()*6}s;`;c.appendChild(p);}})();
+
+window.addEventListener('scroll',()=>{document.getElementById('filter-bar').classList.toggle('scrolled',window.scrollY>80);},{passive:true});
+
+let adminTapCount=0,adminTapTimer;
+document.addEventListener('keydown',function(e){if(e.key.toLowerCase()==='a'){adminTapCount++;clearTimeout(adminTapTimer);adminTapTimer=setTimeout(()=>adminTapCount=0,1000);if(adminTapCount>=3){adminTapCount=0;openAdmin();}}});
+let logoTap=0,logoTimer;
+document.getElementById('site-logo').addEventListener('click',function(e){e.preventDefault();logoTap++;clearTimeout(logoTimer);logoTimer=setTimeout(()=>logoTap=0,2000);if(logoTap>=5){logoTap=0;openAdmin();}});
+if(new URLSearchParams(window.location.search).get('admin')==='true')openAdmin();
+
+applySettings();buildFilterBar();populateCatSelect();updateRangeVal();updateSubsVal();renderGrid();
+</script>
+</body>
+</html>
